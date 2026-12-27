@@ -10,7 +10,7 @@ def preprocess_digit(img28):
 
 def main():
     onnx_path = "mnist_cnn.onnx"
-    img_path = "../samples/test1_mnist.png"
+    img_path = "../samples/mnist_tests/test1_mnist.png"
 
     # load image
     img = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)

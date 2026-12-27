@@ -4,7 +4,7 @@ from torchvision import datasets, transforms
 from PIL import Image
 
 def main():
-    os.makedirs("../samples", exist_ok=True)
+    os.makedirs("../samples/mnist_tests", exist_ok=True)
 
     transform = transforms.ToTensor()
     test_ds = datasets.MNIST(
@@ -26,7 +26,7 @@ def main():
     row = np.concatenate(digits, axis=1)
 
     img = Image.fromarray(row, mode="L")
-    out_path = "../samples/test1_mnist.png"
+    out_path = "../samples/mnist_tests/test1_mnist.png"
     img.save(out_path)
 
     print("Saved:", out_path)

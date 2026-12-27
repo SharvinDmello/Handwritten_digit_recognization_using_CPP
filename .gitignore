@@ -1,0 +1,13 @@
+build/
+__pycache__/
+.venv/
+venv/
+
+# Datasets and checkpoints
+model/data/
+model/data_emnist/
+*.pth
+
+# Debug images written by handwriting_ocr
+debug_boxes.png
+digit_*.png

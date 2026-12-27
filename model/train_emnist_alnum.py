@@ -25,11 +25,14 @@ class EMNISTCNN(nn.Module):
         x = self.fc2(x)
         return x
 
+# EMNIST images are stored transposed. This is a named function, not a lambda, so
+# DataLoader workers can pickle it on Windows and macOS.
+def fix_orientation(img):
+    return transforms.functional.hflip(transforms.functional.rotate(img, -90))
+
 def get_emnist_loaders(batch_size=128):
-    # Fix EMNIST orientation
     transform = transforms.Compose([
-        transforms.Lambda(lambda img: transforms.functional.rotate(img, -90)),
-        transforms.Lambda(lambda img: transforms.functional.hflip(img)),
+        fix_orientation,
         transforms.ToTensor(),
     ])
 
